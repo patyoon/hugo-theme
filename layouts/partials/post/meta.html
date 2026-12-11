@@ -6,5 +6,8 @@
       </time>
     {{ end }}
     {{ partial "post/category.html" . }}
+    {{ if and (eq .Type "post") (not (eq .Params.showReadingTime false)) }}
+      <span class="post-meta-readingtime"><span class="post-meta-separator" aria-hidden="true">&middot;</span> {{ i18n "post.reading_time" .ReadingTime }}</span>
+    {{ end }}
   </div>
 {{ end }}

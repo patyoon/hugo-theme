@@ -1,0 +1,292 @@
+// Dark color scheme.
+// Activated by `html[data-theme="dark"]`, which `partials/theme-init.html` sets from
+// localStorage or `prefers-color-scheme` before the stylesheet loads.
+// Only colors are overridden here; layout stays untouched.
+
+$dark-bg:          #15171c;
+$dark-surface:     #1e2128;
+$dark-surface-alt: #262a33;
+$dark-border:      #2f343e;
+$dark-text:        #d7dbe0;
+$dark-text-muted:  #8d96a0;
+$dark-link:        #62b2ff;
+$dark-code-bg:     #22262e;
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    body {
+        background: $dark-bg;
+        color:      $dark-text;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: $dark-text;
+    }
+
+    a,
+    a:hover,
+    a:active,
+    a:visited {
+        color: $dark-link;
+    }
+
+    hr {
+        border-top-color: $dark-border;
+    }
+
+    table {
+        th {
+            border-bottom-color: $dark-border;
+        }
+        tr:nth-child(2n) {
+            background: $dark-surface;
+        }
+    }
+
+    blockquote {
+        border-left-color: $dark-text-muted;
+    }
+
+    // Code
+    code,
+    pre > code,
+    figure.highlight,
+    .codeblock {
+        background: $dark-code-bg;
+        color:      $dark-text;
+    }
+    figure.highlight,
+    .codeblock {
+        figcaption,
+        .gutter {
+            background: $dark-code-bg;
+        }
+        .gutter {
+            border-right-color: $dark-border;
+        }
+    }
+
+    // Layout
+    #main {
+        background: $dark-bg;
+    }
+    #header {
+        background: $dark-surface;
+        color:      $dark-text-muted;
+
+        .header-right-picture,
+        .header-right-icon,
+        .header-title .header-title-link {
+            color: $dark-text-muted;
+        }
+    }
+    #bottom-bar {
+        background:       $dark-surface;
+        border-top-color: $dark-border;
+    }
+    #sidebar {
+        .sidebar-container:after {
+            background: $dark-border;
+            background: linear-gradient(to bottom, $dark-border 20%, $dark-border 78%, $dark-bg 100%);
+        }
+        .sidebar-profile,
+        .sidebar-profile .sidebar-profile-name,
+        .sidebar-profile-bio,
+        .sidebar-profile-job,
+        .sidebar-profile-location {
+            color: $dark-text;
+        }
+        .sidebar-heading a,
+        .sidebar-heading a:hover {
+            color: $dark-text;
+        }
+        ul.sidebar-buttons li.sidebar-button .sidebar-button-link {
+            color: $dark-text;
+
+            &:hover,
+            &:active {
+                color: $dark-text-muted;
+            }
+        }
+        .lang-nav a {
+            color: $dark-text;
+        }
+        // Medium sidebar draws a bordered circle around each icon
+        &[data-behavior="3"],
+        &[data-behavior="6"],
+        &.pushed {
+            .sidebar-button-link {
+                border-color: $dark-border;
+            }
+        }
+    }
+    #about #about-card {
+        background: $dark-surface;
+
+        #about-card-job,
+        #about-card-location,
+        #about-card-bio {
+            color: $dark-text;
+        }
+    }
+    #footer {
+        color: $dark-text-muted;
+    }
+
+    // Posts
+    .post {
+        .post-meta,
+        .post-meta a {
+            color: $dark-text-muted;
+        }
+        .post-content {
+            color: $dark-text;
+        }
+        .post-footer-tags {
+            border-bottom-color: $dark-border;
+        }
+    }
+    .postShorten-group .postShorten {
+        border-bottom-color: $dark-border;
+    }
+    .postShorten {
+        .postShorten-meta,
+        .postShorten-meta a,
+        .postShorten-readingtime {
+            color: $dark-text-muted;
+        }
+        .postShorten-excerpt,
+        .postShorten-content {
+            color: $dark-text;
+        }
+    }
+    .caption {
+        color: $dark-text-muted;
+    }
+    .pullquote.blur {
+        background-color: $dark-surface-alt;
+    }
+
+    // TOC
+    .toc-sidebar {
+        background:          $dark-bg;
+        border-bottom-color: $dark-border;
+        border-right-color:  $dark-border;
+
+        .toc-header {
+            color: $dark-text;
+        }
+        #TableOfContents a {
+            color: $dark-text-muted;
+
+            &:hover,
+            &.active {
+                color: $dark-link;
+            }
+        }
+    }
+
+    // Related posts and series
+    .related-posts {
+        border-top-color: $dark-border;
+
+        h3 {
+            color: $dark-text;
+        }
+    }
+    .related-posts-item a {
+        color: $dark-text;
+    }
+    .related-posts-date {
+        color: $dark-text-muted;
+    }
+    .series-banner {
+        color: $dark-text-muted;
+    }
+    .series-nav {
+        border-color: $dark-border;
+        background:   $dark-surface;
+
+        .series-nav-title a,
+        .series-nav-list .series-nav-item,
+        .series-nav-links a {
+            color: $dark-text;
+        }
+        .series-nav-count,
+        .series-nav-links .series-nav-label {
+            color: $dark-text-muted;
+        }
+        .series-nav-links {
+            border-top-color: $dark-border;
+        }
+    }
+    .series-index-list .series-index-item {
+        border-bottom-color: $dark-border;
+    }
+
+    // Archives and boxes
+    .box {
+        border-bottom-color: $dark-border;
+    }
+    .archive {
+        .archive-title,
+        .archive-posts .archive-post .archive-post-title {
+            color: $dark-text;
+        }
+        .archive-posts .archive-post .archive-post-date {
+            color: $dark-text-muted;
+        }
+    }
+
+    // Tags and buttons keep their accent color but sit on a dark surface
+    a.tag,
+    .tag,
+    .btn {
+        background: $dark-surface;
+    }
+
+    // Search modal
+    .modal {
+        &-header,
+        &-body,
+        &-footer {
+            background: $dark-surface;
+        }
+        &-header {
+            border-bottom-color: $dark-border;
+        }
+        &-footer {
+            border-top-color: $dark-border;
+        }
+        .close-button {
+            color: $dark-text;
+        }
+    }
+    .form-control {
+        color: $dark-text;
+    }
+    #algolia-search-modal {
+        .search-icon,
+        .results-count {
+            color: $dark-text;
+        }
+        .media-content {
+            color: $dark-text-muted;
+        }
+        .searchby-algolia-logo {
+            filter: brightness(0) invert(0.85);
+        }
+    }
+
+    // Utility text colors
+    .text-color-base {
+        color: $dark-text !important;
+    }
+    .text-color-light {
+        color: $dark-text-muted !important;
+    }
+    .text-color-link {
+        color: $dark-link !important;
+    }
+}

@@ -26,6 +26,15 @@
     </ul>
     <ul class="sidebar-buttons">
       {{ partial "menu.html" (dict "menu" .Site.Menus.misc "root" $) }}
+      <li class="sidebar-button">
+        <a class="sidebar-button-link theme-toggle" href="#" role="button" aria-pressed="false"
+           title="{{ i18n "global.toggle_theme" | default "Toggle dark mode" }}"
+           data-label-dark="{{ i18n "global.dark_mode" | default "Dark mode" }}"
+           data-label-light="{{ i18n "global.light_mode" | default "Light mode" }}">
+          <i class="sidebar-button-icon theme-toggle-icon fas fa-moon" aria-hidden="true"></i>
+          <span class="sidebar-button-desc theme-toggle-label">{{ i18n "global.dark_mode" | default "Dark mode" }}</span>
+        </a>
+      </li>
     </ul>
 	<nav class="lang-nav sidebar-button">
       <span>

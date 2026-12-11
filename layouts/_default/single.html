@@ -18,6 +18,7 @@
               {{ if or (not .Params.coverimage) (ne .Params.covermeta "in") }}
                 {{ partial "post/header.html" . }}
               {{ end }}
+              {{ partial "post/series.html" (dict "page" . "position" "top") }}
               {{ if findRE "<li>" .TableOfContents }}
               <nav class="toc-sidebar" id="toc-sidebar">
                 <div class="toc-header" id="toc-toggle">
@@ -45,6 +46,7 @@
                 {{ end }}
               {{ end }}
             {{ end }}
+            {{ partial "post/series.html" (dict "page" . "position" "bottom") }}
             {{ partial "post/related.html" . }}
             {{ if not (eq .Params.comments false) }}
               {{ if .Site.Config.Services.Disqus.Shortname }}

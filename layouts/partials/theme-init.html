@@ -1,0 +1,5 @@
+{{- /* Applies the saved or system color scheme before the stylesheet loads, so there is no flash of the wrong theme. */ -}}
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark'}if(t){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();
+</script>

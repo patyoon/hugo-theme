@@ -1,0 +1,17 @@
+{{- /*
+  Privacy-friendly analytics. Nothing is loaded unless one of these is set in config:
+    [params.analytics]
+    goatcounter = "mysite"            # loads https://mysite.goatcounter.com/count
+    plausible   = "patyoon.com"       # loads the Plausible script for this domain
+  Both are cookie-free and need no consent banner. Scripts are skipped on localhost.
+*/ -}}
+{{- with .Site.Params.analytics -}}
+  {{- if not hugo.IsServer -}}
+    {{- with .goatcounter -}}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    {{- end -}}
+    {{- with .plausible -}}
+<script defer data-domain="{{ . }}" src="https://plausible.io/js/script.js"></script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

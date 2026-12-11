@@ -1,0 +1,118 @@
+// Series banner shown under the post header
+.series-banner {
+    font-family: map-get($font-families, 'post-meta');
+    font-size:   map-get($font-size, small);
+    color:       map-get($colors, light);
+    margin:      10px 0 0;
+
+    .fas {
+        margin-right: 4px;
+    }
+}
+
+// Series navigation shown in the post footer
+.series-nav {
+    margin-top:  30px;
+    padding:     20px;
+    border:      1px solid $color-gray-border;
+    border-radius: 6px;
+    font-family: map-get($font-families, 'post-meta');
+
+    .series-nav-title {
+        display:         flex;
+        align-items:     baseline;
+        justify-content: space-between;
+        flex-wrap:       wrap;
+        gap:             8px;
+        margin:          0 0 12px;
+        font-size:       map-get($font-size, large);
+
+        a {
+            color: $font-color-base;
+            &:hover {
+                color: map-get($colors, link);
+                text-decoration: none;
+            }
+        }
+    }
+    .series-nav-count {
+        font-size:   map-get($font-size, small);
+        font-weight: 400;
+        color:       map-get($colors, light);
+    }
+    .series-nav-list {
+        margin:  0 0 15px;
+        padding: 0 0 0 1.6em;
+
+        .series-nav-item {
+            margin:    3px 0;
+            font-size: map-get($font-size, medium);
+            color:     $font-color-base;
+
+            &.is-current span {
+                font-weight: 700;
+            }
+        }
+    }
+    .series-nav-links {
+        display:         flex;
+        justify-content: space-between;
+        gap:             15px;
+        padding-top:     15px;
+        border-top:      1px solid $color-gray-border;
+
+        a {
+            display:   flex;
+            flex-direction: column;
+            max-width: 48%;
+            color:     $font-color-base;
+            text-decoration: none;
+
+            &:hover .series-nav-post-title {
+                color: map-get($colors, link);
+            }
+        }
+        .series-nav-next {
+            margin-left: auto;
+            text-align:  right;
+        }
+        .series-nav-label {
+            font-size:      map-get($font-size, small);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color:          map-get($colors, light);
+        }
+        .series-nav-post-title {
+            font-size:   map-get($font-size, medium);
+            font-weight: 600;
+            transition:  color 0.2s;
+        }
+    }
+}
+
+// Series term page and index
+.series-list-header {
+    margin-bottom: 10px;
+
+    .series-list-title {
+        margin-bottom: 5px;
+    }
+    .series-list-description {
+        margin: 0;
+        font-size: map-get($font-size, small);
+    }
+}
+
+.series-index-list {
+    list-style: none;
+    padding:    0;
+
+    .series-index-item {
+        padding:       10px 0;
+        border-bottom: 1px solid $color-gray-border;
+
+        span {
+            margin-left: 8px;
+        }
+    }
+}

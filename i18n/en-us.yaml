@@ -17,6 +17,18 @@
 - id: "global.archives"
   translation: "Archives"
 
+- id: "global.series"
+  translation: "Series"
+
+- id: "global.dark_mode"
+  translation: "Dark mode"
+
+- id: "global.light_mode"
+  translation: "Light mode"
+
+- id: "global.toggle_theme"
+  translation: "Toggle dark mode"
+
 - id: "global.search"
   translation: "Search"
 
@@ -108,6 +120,31 @@
 
 - id: "post.read_more"
   translation: "Continue reading"
+
+- id: "post.reading_time"
+  translation: "{{ .Count }} min read"
+
+## SERIES ##
+- id: "series.part_of"
+  translation: "Part %d of %d"
+
+- id: "series.in"
+  translation: "in"
+
+- id: "series.navigation"
+  translation: "Series navigation"
+
+- id: "series.previous"
+  translation: "Previous"
+
+- id: "series.next"
+  translation: "Next"
+
+- id: "series.parts_count"
+  translation: "%d parts, best read in order"
+
+- id: "series.parts_count_short"
+  translation: "%d parts"
 
 - id: "post.go_to_website"
   translation: "Go to website"
